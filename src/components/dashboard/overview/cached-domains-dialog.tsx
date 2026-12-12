@@ -71,13 +71,14 @@ export const CachedDomainsDialog = React.memo(function CachedDomainsDialog({ ope
             item.domain.toLowerCase().includes(searchLower) ||
             item.qtype.toString().includes(searchLower)
         );
-        return filtered.toSorted((a, b) => {
+        filtered.sort((a, b) => {
             if (orderBy === 'id') return order === 'asc' ? a.id - b.id : b.id - a.id;
             if (orderBy === 'domain') return order === 'asc' ? a.domain.localeCompare(b.domain) : b.domain.localeCompare(a.domain);
             if (orderBy === 'qtype') return order === 'asc' ? a.qtype - b.qtype : b.qtype - a.qtype;
             if (orderBy === 'cached_time') return order === 'asc' ? a.cached_time - b.cached_time : b.cached_time - a.cached_time;
             return 0;
         });
+        return filtered;
     }, [domainList, order, orderBy, searchTerm]);
 
     const totalPages = React.useMemo(() => {
